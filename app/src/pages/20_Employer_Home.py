@@ -115,7 +115,7 @@ def update_user_data(user_data):
     
 # Function to update company data via API
 def update_company_data(company_data):
-    try:
+    try:/companyProfiles/update/<companyProfileId>
         response = requests.put(f"{API_BASE_URL}/u/company-profiles", json=company_data)
         return response.status_code == 200
     except Exception as e:
@@ -179,11 +179,11 @@ if user_data:
                 "phone": phone
                 }
                 
-        if update_user_data(update_data):
-            st.success("✅ Profile updated successfully!")
-            st.rerun()
-        else:
-            st.error("❌ Failed to update profile")
+            if update_user_data(update_data):
+                st.success("✅ Profile updated successfully!")
+                st.rerun()
+            else:
+                st.error("❌ Failed to update profile")
 
 else:
     st.error("Unable to load user data. Please try again later.")

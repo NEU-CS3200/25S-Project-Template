@@ -25,7 +25,7 @@ def get_company_profile(companyProfileId):
     return the_response
 
 # Employer creates a company profile
-@companyProfiles.route('/companyProfiles/create/<companyProfileId>', methods=['POST'])
+@companyProfiles.route('/company-profiles/create/<companyProfileId>', methods=['POST'])
 def createCompanyProfile(companyProfileId):
     
     the_data = request.json
@@ -51,9 +51,9 @@ def createCompanyProfile(companyProfileId):
     return response
 
 # Employer updates/edits company information
-@companyProfiles.route('/companyProfiles/update/<companyProfileId>', methods=['PUT'])
+@companyProfiles.route('/company-profiles/update/<companyProfileId>', methods=['PUT'])
 def updateCompanyProfile(companyProfileId):
-    current_app.logger.info('PUT /companyProfiles/update/<companyProfileId> route')
+    current_app.logger.info('PUT /company-profiles/update/<companyProfileId> route')
     
     company_info = request.json
     companyId = company_info['id']
