@@ -115,11 +115,11 @@ def update_user_data(user_data):
     
 # Function to update company data via API
 def update_company_data(company_data):
-    try:/companyProfiles/update/<companyProfileId>
-        response = requests.put(f"{API_BASE_URL}/u/company-profiles", json=company_data)
+    try:
+        response = requests.put(f"{API_BASE_URL}/cprof/company-profiles/update/{company_profile_id}", json=company_data)
         return response.status_code == 200
     except Exception as e:
-        logger.error(f"Error updating user data: {e}")
+        logger.error(f"Error updating company data: {e}")
         return False
 
 user_data = fetch_user_data(phoebe_user_id)
@@ -127,10 +127,7 @@ company_data = fetch_company_data(company_profile_id)
 
 if user_data:
     # Header
-    st.title("Employer Dashboard")
     st.subheader(f"Welcome back, {user_data['firstName']}!")
-
-    st.header("Your Profile")
         
     with st.form("profile_form"):
 
@@ -142,20 +139,21 @@ if user_data:
             bio = st.text_input("Who Are We", value=company_data.get("bio", ""))
             industry = st.text_input("Industry", value=company_data.get("industry", ""))
             website_link = st.text_input("Phone", value=company_data.get("websiteLink", ""))
-        submitted = st.form_submit_button("Update Company Profile", type="primary", use_container_width=True)
+
+            submitted = st.form_submit_button("Update Company Profile", type="primary", use_container_width=True)
             
-        if submitted:
-            update_company_data = {
-                "name": company_name,
-                "bio": bio,
-                "industry": industry,
-                "websiteLink": website_link
-                }
+            if submitted:
+                update_company_data = {
+                    "name": company_name,
+                    "bio": bio,
+                    "industry": industry,
+                    "websiteLink": website_link
+                    }
                 
-        if update_company_data(company_data):
-            st.success("✅ Profile updated successfully!")
-            st.rerun()
-        else:
+            if update_company_data(company_data):
+                st.success("✅ Profile updated successfully!")
+                st.rerun()
+            else:
                 st.error("❌ Failed to update profile")
 
             
