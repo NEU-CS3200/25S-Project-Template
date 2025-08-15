@@ -114,12 +114,12 @@ if user_data:
                     "industry": industry,
                     "websiteLink": website_link
                 }
-               
-                if update_company_data(company_update_data):
-                    st.success("✅ Company profile updated successfully!")
+
+                if update_company_data(company_data):
+                    st.success("✅ Profile updated successfully!")
                     st.rerun()
                 else:
-                    st.error("❌ Failed to update company profile")
+                    st.error("❌ Failed to update profile")
 
     # Personal Information Form (separate form)
     with st.form("personal_form"):
@@ -132,7 +132,7 @@ if user_data:
             email = st.text_input("Email", value=user_data.get("email", ""))
             phone = st.text_input("Phone", value=user_data.get("phone", ""))
            
-            personal_submitted = st.form_submit_button("Update Personal Profile", type="secondary", use_container_width=True)
+            personal_submitted = st.form_submit_button("Update Personal Profile", type="primary", use_container_width=True)
            
             if personal_submitted:
                 personal_update_data = {
