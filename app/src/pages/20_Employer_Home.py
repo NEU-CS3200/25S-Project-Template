@@ -78,10 +78,10 @@ def update_user_data(user_data):
         logger.error(f"Error updating user data: {e}")
         return False
    
-# Function to update company data via API
+# Function to update company data via API /users/<companyProfileId>/companyProfiles/update /cprof/companyProfiles/update/{company_profile_id}
 def update_company_data(company_data):
     try:
-        response = requests.put(f"{API_BASE_URL}/cprof/companyProfiles/update/{company_profile_id}", json=company_data)
+        response = requests.put(f"{API_BASE_URL}/users/{company_profile_id}/companyProfiles/update", json=company_data)
         return response.status_code == 200
     except Exception as e:
         logger.error(f"Error updating company data: {e}")
